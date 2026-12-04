@@ -1,0 +1,97 @@
+{
+  "version": "1.0",
+  "usuarios": [
+    {
+      "nombre": "Admin Sistema",
+      "usuario": "admin@uru.edu",
+      "cedula": "10000001",
+      "password": "123",
+      "rol": "admin"
+    },
+    {
+      "nombre": "Prof. Carlos Mendoza",
+      "usuario": "carlos.mendoza@uru.edu",
+      "cedula": "15234567",
+      "password": "123",
+      "rol": "docente"
+    },
+    {
+      "nombre": "Profa. Elena Ríos",
+      "usuario": "elena.rios@uru.edu",
+      "cedula": "16987654",
+      "password": "123",
+      "rol": "docente"
+    },
+    {
+      "nombre": "Jean D'Joumblat",
+      "usuario": "31085218",
+      "cedula": "31085218",
+      "correo": "jean.djoumblat@uru.edu",
+      "password": "123",
+      "rol": "estudiante"
+    },
+    {
+      "nombre": "Andrés Pereira",
+      "usuario": "29456789",
+      "cedula": "29456789",
+      "correo": "andres.pereira@uru.edu",
+      "password": "123",
+      "rol": "estudiante"
+    },
+    {
+      "nombre": "Luis Gutiérrez",
+      "usuario": "30112233",
+      "cedula": "30112233",
+      "correo": "luis.gutierrez@uru.edu",
+      "password": "123",
+      "rol": "estudiante"
+    }
+  ],
+  "materias": [
+    {
+      "codigo": "ISW-2026",
+      "nombre": "Ingeniería de Software II",
+      "seccion": "D-1",
+      "docenteUsuario": "carlos.mendoza@uru.edu",
+      "docenteNombre": "Prof. Carlos Mendoza",
+      "clasesTotales": 24,
+      "estudiantes": ["31085218", "29456789", "30112233"]
+    },
+    {
+      "codigo": "RED-2026",
+      "nombre": "Redes II",
+      "seccion": "M-3",
+      "docenteUsuario": "carlos.mendoza@uru.edu",
+      "docenteNombre": "Prof. Carlos Mendoza",
+      "clasesTotales": 24,
+      "estudiantes": ["31085218", "29456789"]
+    },
+    {
+      "codigo": "BDD-2026",
+      "nombre": "Bases de Datos",
+      "seccion": "N-1",
+      "docenteUsuario": "elena.rios@uru.edu",
+      "docenteNombre": "Profa. Elena Ríos",
+      "clasesTotales": 24,
+      "estudiantes": ["31085218", "30112233"]
+    }
+  ],
+  "notas": [
+    { "materiaCodigo": "ISW-2026", "estudianteUsuario": "31085218", "c1": 18, "c2": 16, "c3": 19 },
+    { "materiaCodigo": "ISW-2026", "estudianteUsuario": "29456789", "c1": 14, "c2": 15, "c3": 16 },
+    { "materiaCodigo": "ISW-2026", "estudianteUsuario": "30112233", "c1": 11, "c2": 10, "c3": 12 },
+    { "materiaCodigo": "RED-2026", "estudianteUsuario": "31085218", "c1": 15, "c2": 14, "c3": 16 },
+    { "materiaCodigo": "RED-2026", "estudianteUsuario": "29456789", "c1": 17, "c2": 18, "c3": 17 },
+    { "materiaCodigo": "BDD-2026", "estudianteUsuario": "31085218", "c1": 19, "c2": 18, "c3": 19 },
+    { "materiaCodigo": "BDD-2026", "estudianteUsuario": "30112233", "c1": 9, "c2": 11, "c3": 10 }
+  ],
+  "asistencias": [
+    { "materiaCodigo": "ISW-2026", "estudianteUsuario": "31085218", "asistencias": 23, "inasistencias": 1 },
+    { "materiaCodigo": "ISW-2026", "estudianteUsuario": "29456789", "asistencias": 21, "inasistencias": 3 },
+    { "materiaCodigo": "ISW-2026", "estudianteUsuario": "30112233", "asistencias": 18, "inasistencias": 6 },
+    { "materiaCodigo": "RED-2026", "estudianteUsuario": "31085218", "asistencias": 22, "inasistencias": 2 },
+    { "materiaCodigo": "RED-2026", "estudianteUsuario": "29456789", "asistencias": 24, "inasistencias": 0 },
+    { "materiaCodigo": "BDD-2026", "estudianteUsuario": "31085218", "asistencias": 23, "inasistencias": 1 },
+    { "materiaCodigo": "BDD-2026", "estudianteUsuario": "30112233", "asistencias": 19, "inasistencias": 5 }
+  ]
+}
