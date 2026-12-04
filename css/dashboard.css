@@ -1,0 +1,103 @@
+#vista-dashboard.activa {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+}
+
+.sidebar {
+    background: var(--blanco);
+    border-right: 1px solid var(--borde);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.perfil-badge {
+    margin: 1rem 0 1.5rem;
+    background: var(--primario-suave);
+    color: var(--primario);
+    border: 1px solid var(--primario-borde);
+    padding: 0.55rem 0.85rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.menu-lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    flex: 1;
+}
+
+.menu-item {
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--texto-suave);
+    transition: all 0.2s ease;
+}
+
+.menu-item:hover {
+    background: var(--fondo);
+    color: var(--texto);
+}
+
+.menu-item.activo {
+    background: var(--primario-suave);
+    color: var(--primario);
+    font-weight: 600;
+    border-left: 3px solid var(--primario);
+}
+
+.btn-cerrar-sesion {
+    background: var(--peligro-suave);
+    color: var(--peligro);
+    border: none;
+    padding: 0.75rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: opacity 0.2s ease;
+}
+.btn-cerrar-sesion:hover {
+    opacity: 0.85;
+}
+
+.contenido-principal {
+    padding: 2rem;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--borde);
+    margin-bottom: 1.5rem;
+}
+
+.status-online {
+    background: var(--exito-suave);
+    color: var(--exito);
+    padding: 0.3rem 0.75rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+    #vista-dashboard.activa {
+        grid-template-columns: 1fr;
+    }
+    .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--borde);
+    }
+}
