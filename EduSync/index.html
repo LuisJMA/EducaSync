@@ -75,6 +75,7 @@
         </section>
     </section>
 
+
     <!-- PANTALLA 2: INICIO DE SESIÓN / REGISTRO (AUTENTICACIÓN) -->
     <section id="vista-login" class="vista">
         <div class="login-contenedor">
@@ -84,8 +85,8 @@
             <h2 id="titulo-auth-form">Iniciar Sesión</h2>
             <p class="subtitulo" id="subtitulo-auth-form">Ingresa tus credenciales institucionales</p>
 
-            <!-- Selector visual de Rol -->
-            <div class="selector-roles">
+            <!-- Selector visual de Rol (Solo visible en Login) -->
+            <div class="selector-roles" id="selector-roles-login">
                 <button type="button" class="rol-btn activo" data-rol="estudiante" onclick="seleccionarRol(this)">Estudiante</button>
                 <button type="button" class="rol-btn" data-rol="docente" onclick="seleccionarRol(this)">Docente</button>
                 <button type="button" class="rol-btn" data-rol="admin" onclick="seleccionarRol(this)">Admin</button>
@@ -95,7 +96,7 @@
             <form id="form-login" onsubmit="procesarLogin(event)">
                 <div class="input-grupo">
                     <label for="login-usuario">Correo Institucional o Cédula</label>
-                    <input type="text" id="login-usuario" placeholder="ej. 31085218 o usuario@uru.edu" required>
+                    <input type="text" id="login-usuario" placeholder="ej. 31085218 o admin@uru.edu" required>
                 </div>
                 <div class="input-grupo">
                     <label for="login-password">Contraseña</label>
@@ -104,25 +105,29 @@
                 <button type="submit" class="btn-primario btn-full">Entrar como <span id="texto-rol-btn">Estudiante</span></button>
                 
                 <p style="text-align: center; margin-top: 1rem; font-size: 0.85rem; color: var(--texto-suave);">
-                    ¿No tienes cuenta? <a href="#" onclick="event.preventDefault(); alternarModoAuth('registro');" style="color: var(--primario); font-weight: 600; text-decoration: none;">Regístrate aquí</a>
+                    ¿Eres estudiante y no tienes cuenta? <a href="#" onclick="event.preventDefault(); alternarModoAuth('registro');" style="color: var(--primario); font-weight: 600; text-decoration: none;">Regístrate aquí</a>
                 </p>
             </form>
 
-            <!-- FORMULARIO DE REGISTRO (Oculto por defecto, se muestra al hacer clic en Regístrate aquí) -->
+            <!-- FORMULARIO DE REGISTRO (Exclusivo para Estudiantes) -->
             <form id="form-registro" style="display: none;" onsubmit="procesarRegistro(event)">
+                <div style="background: var(--primario-suave); border: 1px solid var(--primario-borde); color: var(--primario); padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600; margin-bottom: 1rem; text-align: center;">
+                    🎓 Registro público habilitado únicamente para Estudiantes
+                </div>
+
                 <div class="input-grupo">
                     <label for="reg-nombre">Nombre y Apellido</label>
-                    <input type="text" id="reg-nombre" placeholder="ej. Jean D'Joumblat" required>
+                    <input type="text" id="reg-nombre" placeholder="ej. María González" required>
                 </div>
                 <div class="input-grupo">
-                    <label for="reg-usuario">Correo Institucional o Cédula</label>
-                    <input type="text" id="reg-usuario" placeholder="ej. 31085218" required>
+                    <label for="reg-usuario">Cédula o Correo Institucional</label>
+                    <input type="text" id="reg-usuario" placeholder="ej. 31222333" required>
                 </div>
                 <div class="input-grupo">
-                    <label for="reg-password">Contraseña (Mínimo 6 caracteres)</label>
-                    <input type="password" id="reg-password" placeholder="••••••••" minlength="6" required>
+                    <label for="reg-password">Contraseña (Mínimo 4 caracteres)</label>
+                    <input type="password" id="reg-password" placeholder="••••••••" minlength="4" required>
                 </div>
-                <button type="submit" class="btn-primario btn-full">Crear Cuenta de <span id="texto-rol-reg">Estudiante</span></button>
+                <button type="submit" class="btn-primario btn-full">Crear Cuenta de Estudiante</button>
                 
                 <p style="text-align: center; margin-top: 1rem; font-size: 0.85rem; color: var(--texto-suave);">
                     ¿Ya tienes cuenta? <a href="#" onclick="event.preventDefault(); alternarModoAuth('login');" style="color: var(--primario); font-weight: 600; text-decoration: none;">Inicia sesión</a>
@@ -157,6 +162,10 @@
     <!-- Contenedor dinámico de notificaciones Toast profesionales -->
     <div id="toast-contenedor"></div>
 
+    <!-- Generador y Lector de QR real -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
     <!-- Submódulos de JavaScript -->
     <script src="js/modulos/asistencia.js"></script>
     <script src="js/modulos/notas.js"></script>
@@ -167,5 +176,12 @@
 
     <!-- Archivo principal de control SPA y Autenticación -->
     <script src="js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
+    </script>
 </body>
 </html>

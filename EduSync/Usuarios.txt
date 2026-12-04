@@ -1,0 +1,13 @@
+Las cuentas de prueba listas para entrar son:
+
+Admin: admin@uru.edu / clave 123
+
+Docente 1: carlos.mendoza@uru.edu / clave 123 (tiene Ingeniería de Software II y Redes II)
+
+Docente 2: elena.rios@uru.edu / clave 123 (tiene Bases de Datos)
+
+Docente 3: Kaizoku-ō-ni-ore-wa-naru@uru.edu / clave 123 
+
+Estudiante: 31085218 / clave 123 
+
+Estudiante: 31171084 / clave 1234 
