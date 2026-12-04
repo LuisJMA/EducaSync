@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSync | Gestión Académica Inteligente</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+
+    <!-- Hojas de estilo modulares con paleta naranja/blanco ergonómica -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/landing.css">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+    <!-- PANTALLA 1: PRESENTACIÓN E INFORMACIÓN (LANDING PAGE) -->
+    <section id="vista-landing" class="vista activa">
+        <nav class="navbar">
+            <div class="logo">Edu<span>Sync</span></div>
+            <button class="btn-primario" onclick="navegarA('vista-login')">Iniciar Sesión</button>
+        </nav>
+
+        <header class="hero">
+            <div class="hero-texto">
+                <span class="badge">Plataforma Híbrida Web & PWA</span>
+                <h1>Control académico, asistencia QR y notas en tiempo real.</h1>
+                <p>Optimizado para regímenes trimestrales universitarios. Registro de asistencia con soporte Offline-First, cálculo automático en escala 0-20 y cierre inmutable de actas.</p>
+                <div class="hero-botones">
+                    <button class="btn-primario btn-grande" onclick="navegarA('vista-login')">Acceder al Sistema</button>
+                    <a href="#como-funciona" class="btn-secundario btn-grande">Conocer más</a>
+                </div>
+            </div>
+        </header>
+
+        <section id="caracteristicas" class="features">
+            <div class="card-feature">
+                <h3>📲 Asistencia QR + Offline</h3>
+                <p>Escaneo rápido en el aula con sincronización automática si falla la conexión a Internet.</p>
+            </div>
+            <div class="card-feature">
+                <h3>📊 Escala 0-20 Estricta</h3>
+                <p>Ponderación automatizada sin decimales y bloqueo de actas a las 23:59 de la fecha límite.</p>
+            </div>
+            <div class="card-feature">
+                <h3>⚠️ Analítica Predictiva</h3>
+                <p>Alertas tempranas al alcanzar 15% y >20% de inasistencias con generación de boletines PDF.</p>
+            </div>
+        </section>
+
+        <!-- MINI TUTORIAL / CÓMO FUNCIONA -->
+        <section id="como-funciona" style="padding: 4rem 8%; background: var(--blanco); border-top: 1px solid var(--borde); text-align: center;">
+            <span class="badge">Guía Rápida</span>
+            <h2 style="font-size: 2rem; margin: 1rem 0 2rem;">¿Cómo funciona EduSync en 3 pasos?</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; text-align: left;">
+                <div style="background: var(--fondo); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--borde);">
+                    <strong style="color: var(--primario); font-size: 1.2rem;">Paso 1</strong>
+                    <h4 style="margin: 0.5rem 0;">Inicia Sesión o Regístrate</h4>
+                    <p style="font-size: 0.9rem; color: var(--texto-suave);">Accede con tu cuenta institucional seleccionando tu rol (Estudiante, Docente o Administrador).</p>
+                </div>
+                <div style="background: var(--fondo); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--borde);">
+                    <strong style="color: var(--primario); font-size: 1.2rem;">Paso 2</strong>
+                    <h4 style="margin: 0.5rem 0;">Gestiona Asistencia & Notas</h4>
+                    <p style="font-size: 0.9rem; color: var(--texto-suave);">Escanea QR en el aula con soporte offline o carga notas en escala estricta de 0 a 20 enteros.</p>
+                </div>
+                <div style="background: var(--fondo); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--borde);">
+                    <strong style="color: var(--primario); font-size: 1.2rem;">Paso 3</strong>
+                    <h4 style="margin: 0.5rem 0;">Descarga Boletines PDF</h4>
+                    <p style="font-size: 0.9rem; color: var(--texto-suave);">Obtén reportes analíticos automatizados y cierre inmutable de actas al finalizar el trimestre.</p>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- PANTALLA 2: INICIO DE SESIÓN / REGISTRO (AUTENTICACIÓN) -->
+    <section id="vista-login" class="vista">
+        <div class="login-contenedor">
+            <button class="btn-volver" onclick="navegarA('vista-landing')">← Volver al inicio</button>
+            <div class="logo-centro">Edu<span>Sync</span></div>
+            
+            <h2 id="titulo-auth-form">Iniciar Sesión</h2>
+            <p class="subtitulo" id="subtitulo-auth-form">Ingresa tus credenciales institucionales</p>
+
+            <!-- Selector visual de Rol -->
+            <div class="selector-roles">
+                <button type="button" class="rol-btn activo" data-rol="estudiante" onclick="seleccionarRol(this)">Estudiante</button>
+                <button type="button" class="rol-btn" data-rol="docente" onclick="seleccionarRol(this)">Docente</button>
+                <button type="button" class="rol-btn" data-rol="admin" onclick="seleccionarRol(this)">Admin</button>
+            </div>
+
+            <!-- FORMULARIO DE INICIO DE SESIÓN -->
+            <form id="form-login" onsubmit="procesarLogin(event)">
+                <div class="input-grupo">
+                    <label for="login-usuario">Correo Institucional o Cédula</label>
+                    <input type="text" id="login-usuario" placeholder="ej. 31085218 o usuario@uru.edu" required>
+                </div>
+                <div class="input-grupo">
+                    <label for="login-password">Contraseña</label>
+                    <input type="password" id="login-password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-primario btn-full">Entrar como <span id="texto-rol-btn">Estudiante</span></button>
+                
+                <p style="text-align: center; margin-top: 1rem; font-size: 0.85rem; color: var(--texto-suave);">
+                    ¿No tienes cuenta? <a href="#" onclick="event.preventDefault(); alternarModoAuth('registro');" style="color: var(--primario); font-weight: 600; text-decoration: none;">Regístrate aquí</a>
+                </p>
+            </form>
+
+            <!-- FORMULARIO DE REGISTRO (Oculto por defecto, se muestra al hacer clic en Regístrate aquí) -->
+            <form id="form-registro" style="display: none;" onsubmit="procesarRegistro(event)">
+                <div class="input-grupo">
+                    <label for="reg-nombre">Nombre y Apellido</label>
+                    <input type="text" id="reg-nombre" placeholder="ej. Jean D'Joumblat" required>
+                </div>
+                <div class="input-grupo">
+                    <label for="reg-usuario">Correo Institucional o Cédula</label>
+                    <input type="text" id="reg-usuario" placeholder="ej. 31085218" required>
+                </div>
+                <div class="input-grupo">
+                    <label for="reg-password">Contraseña (Mínimo 6 caracteres)</label>
+                    <input type="password" id="reg-password" placeholder="••••••••" minlength="6" required>
+                </div>
+                <button type="submit" class="btn-primario btn-full">Crear Cuenta de <span id="texto-rol-reg">Estudiante</span></button>
+                
+                <p style="text-align: center; margin-top: 1rem; font-size: 0.85rem; color: var(--texto-suave);">
+                    ¿Ya tienes cuenta? <a href="#" onclick="event.preventDefault(); alternarModoAuth('login');" style="color: var(--primario); font-weight: 600; text-decoration: none;">Inicia sesión</a>
+                </p>
+            </form>
+        </div>
+    </section>
+
+    <!-- PANTALLA 3: INTERFAZ PRINCIPAL (DASHBOARD DINÁMICO SEGÚN ROL) -->
+    <section id="vista-dashboard" class="vista">
+        <aside class="sidebar">
+            <div class="logo">Edu<span>Sync</span></div>
+            <div class="perfil-badge" id="badge-rol-activo">Rol: Estudiante</div>
+            <nav id="menu-dinamico" class="menu-lateral">
+                <!-- Se llena automáticamente con JS según el rol -->
+            </nav>
+            <button class="btn-cerrar-sesion" onclick="cerrarSesion()">Cerrar Sesión</button>
+        </aside>
+
+        <main class="contenido-principal">
+            <header class="topbar">
+                <h2 id="titulo-modulo">Panel Principal</h2>
+                <span id="estado-conexion" class="status-online">● En línea</span>
+            </header>
+            <div id="contenedor-modulos">
+                <!-- Contenido dinámico de los submódulos -->
+                <p>Bienvenido al sistema. Selecciona una opción del menú lateral.</p>
+            </div>
+        </main>
+    </section>
+
+    <!-- Contenedor dinámico de notificaciones Toast profesionales -->
+    <div id="toast-contenedor"></div>
+
+    <!-- Submódulos de JavaScript -->
+    <script src="js/modulos/asistencia.js"></script>
+    <script src="js/modulos/notas.js"></script>
+    <script src="js/modulos/reportes.js"></script>
+    <script src="js/modulos/admin.js"></script>
+    <!-- Chart.js para gráficos interactivos profesionales -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Archivo principal de control SPA y Autenticación -->
+    <script src="js/app.js"></script>
+</body>
+</html>
